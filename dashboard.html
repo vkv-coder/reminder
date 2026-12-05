@@ -724,8 +724,13 @@
       .select('id, title, item_type, category, due_date, due_time, status')
       .eq('org_id', currentUser.orgId);
 
+    if (error) {
+      document.getElementById('calendarMonths').innerHTML = '<div class="empty">Could not load calendar. Please try again.</div>';
+      return;
+    }
+
     calendarItemsByDate = {};
-    if (!error && items) {
+    if (items) {
       items.forEach(item => {
         if (!calendarItemsByDate[item.due_date]) calendarItemsByDate[item.due_date] = [];
         calendarItemsByDate[item.due_date].push(item);
